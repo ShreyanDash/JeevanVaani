@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { HeartPulse } from "lucide-react";
 import { FamilyInput, NO_FAMILY, finished } from "@/components/Family";
 import { RoleList } from "@/components/Switcher";
 import { NO_TEAM, TeamInput, enterTeam } from "@/components/Team";
@@ -50,8 +49,9 @@ export default function Start() {
     <form onSubmit={start} data-role={role || "caller"} className="pt-safe mx-auto min-h-dvh max-w-[480px] px-5">
       <div className="pt-safe fixed inset-x-0 top-0 z-10 bg-bg" aria-hidden />
       <div className="pb-8 pt-10">
-        <span className="tile flex h-14 w-14 items-center justify-center rounded-2xl">
-          <HeartPulse aria-hidden size={28} strokeWidth={2} />
+        {/* Always on black, as it was drawn, also in the light theme. */}
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-[#050505]">
+          <img src="/logo.png" alt="" width={44} height={44} />
         </span>
         <p className="eyebrow mt-6">Voice emergency help</p>
         <h1 className="mt-1 text-display">JeevanVaani</h1>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="jv_bg">#0B0D0C</color>
-    <color name="jv_icon">#0E2418</color>
+    <color name="jv_icon">#050505</color>
     <color name="colorPrimary">#2DCB77</color>
     <color name="colorPrimaryDark">#0B0D0C</color>
     <color name="colorAccent">#2DCB77</color>

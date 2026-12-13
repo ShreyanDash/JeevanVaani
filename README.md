@@ -1,3 +1,5 @@
+<img src="docs/images/logo.png" alt="JeevanVaani logo: a green cross with a leaf" width="96">
+
 # JeevanVaani
 
 **Voice emergency help for rural India.** Say or type what is wrong in Odia, Hindi, English or a mix. JeevanVaani works out how urgent it is, tells you what to do until help arrives, and gives the dispatcher and the ASHA worker a clear ticket.

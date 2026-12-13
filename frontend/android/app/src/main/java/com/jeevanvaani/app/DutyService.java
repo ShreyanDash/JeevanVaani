@@ -295,7 +295,7 @@ public class DutyService extends Service {
         PendingIntent off = PendingIntent.getService(this, 0, new Intent(this, DutyService.class).setAction(STOP), PendingIntent.FLAG_IMMUTABLE);
         return new NotificationCompat.Builder(this, "duty")
             .setSmallIcon(R.drawable.ic_duty)
-            .setColor(0xFF5B3FE0)
+            .setColor(0xFF2DCB77)
             .setContentTitle("You are on duty")
             .setContentText("This phone rings for new calls.")
             .setOngoing(true)
