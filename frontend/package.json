@@ -1,0 +1,44 @@
+{
+  "name": "jeevanvaani-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "check:design": "node scripts/check-design.mjs",
+    "test": "tsx tests/parity.mts && tsx tests/store.mts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build": "npm run check:design && next build",
+    "start": "next start -p 3000",
+    "build:mobile": "npm run check:design && cross-env NEXT_OUTPUT=export next build",
+    "build:web": "npm run build:mobile && node scripts/make-sw.mjs",
+    "android:sync": "npm run build:mobile && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^8.0.0",
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.90.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "cross-env": "^10.1.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "postcss": "$postcss"
+  }
+}

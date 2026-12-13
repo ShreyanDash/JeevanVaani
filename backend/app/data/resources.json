@@ -1,0 +1,27 @@
+{
+  "note": "Fictional demo block. Names, places and positions are synthetic.",
+  "center": {"lat": 20.205, "lng": 85.640},
+  "villages": [
+    {"name": "Nuagaon", "lat": 20.2210, "lng": 85.6150}, {"name": "Kantapada", "lat": 20.1905, "lng": 85.6620},
+    {"name": "Baliapada", "lat": 20.2340, "lng": 85.6480}, {"name": "Raghunathpur", "lat": 20.1760, "lng": 85.6210},
+    {"name": "Gopalpur", "lat": 20.2080, "lng": 85.6900}, {"name": "Kusumi", "lat": 20.2560, "lng": 85.6020},
+    {"name": "Haripur", "lat": 20.1550, "lng": 85.6700}, {"name": "Sundarpada", "lat": 20.2000, "lng": 85.5800}],
+  "facilities": [
+    {"id": "F-DHH", "name": "District Headquarters Hospital (demo)", "type": "DHH", "lat": 20.1830, "lng": 85.6160, "capabilities": ["cemoc", "bemoc", "asv", "ecg", "oxygen", "blood_bank"]},
+    {"id": "F-CHC", "name": "Community Health Centre Baliapada (demo)", "type": "CHC", "lat": 20.2290, "lng": 85.6560, "capabilities": ["bemoc", "asv", "ecg", "oxygen"]},
+    {"id": "F-PHC1", "name": "Primary Health Centre Nuagaon (demo)", "type": "PHC", "lat": 20.2180, "lng": 85.6210, "capabilities": ["oxygen"]},
+    {"id": "F-PHC2", "name": "Primary Health Centre Haripur (demo)", "type": "PHC", "lat": 20.1590, "lng": 85.6660, "capabilities": ["oxygen", "asv"]},
+    {"id": "F-SC", "name": "Sub-Centre Kusumi (demo)", "type": "SC", "lat": 20.2540, "lng": 85.6050, "capabilities": []}],
+  "ashas": [
+    {"id": "ASHA-1", "name": "Sunita B. (demo)", "username": "asha", "lat": 20.2235, "lng": 85.6190, "coverage": ["Nuagaon", "Baliapada"]},
+    {"id": "ASHA-2", "name": "Mamata S. (demo)", "username": "asha2", "lat": 20.1920, "lng": 85.6600, "coverage": ["Kantapada", "Gopalpur"]},
+    {"id": "ASHA-3", "name": "Laxmi P. (demo)", "username": "asha3", "lat": 20.1740, "lng": 85.6260, "coverage": ["Raghunathpur", "Haripur"]},
+    {"id": "ASHA-4", "name": "Gita N. (demo)", "username": "asha4", "lat": 20.2530, "lng": 85.6000, "coverage": ["Kusumi"]}],
+  "ambulances": [
+    {"id": "AMB-1", "name": "108 Unit 1 (demo)", "lat": 20.2120, "lng": 85.6330},
+    {"id": "AMB-2", "name": "108 Unit 2 (demo)", "lat": 20.1850, "lng": 85.6180},
+    {"id": "AMB-3", "name": "108 Unit 3 (demo)", "lat": 20.2050, "lng": 85.6820}],
+  "required_capabilities": {
+    "postpartum_haemorrhage": ["cemoc", "blood_bank"], "maternal_danger": ["cemoc"], "snakebite": ["asv"], "cardiac": ["ecg"],
+    "respiratory_arrest": ["oxygen"], "breathing_difficulty": ["oxygen"], "unconscious": ["oxygen"], "convulsions": ["oxygen"]}
+}

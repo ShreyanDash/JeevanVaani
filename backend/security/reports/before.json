@@ -1,0 +1,76 @@
+{
+  "phase": "before",
+  "ran_at": "2026-12-12T05:30:34+00:00",
+  "summary": {
+    "bandit": 0,
+    "pip_audit": 0,
+    "probes_failed": 0,
+    "probes_total": 8
+  },
+  "bandit": {
+    "tool": "bandit",
+    "ran": true,
+    "findings": [],
+    "suppressed_with_reason": 0
+  },
+  "pip_audit": {
+    "tool": "pip-audit",
+    "ran": true,
+    "packages": 38,
+    "findings": []
+  },
+  "probes": {
+    "tool": "app-probes",
+    "ran": true,
+    "checks": [
+      {
+        "id": "IDOR-WRITE",
+        "title": "A caller cannot write to another caller's call",
+        "passed": true,
+        "detail": "HTTP 404"
+      },
+      {
+        "id": "IDOR-STREAM",
+        "title": "A caller cannot listen to another caller's stream",
+        "passed": true,
+        "detail": "socket refused"
+      },
+      {
+        "id": "LOG-TOKEN",
+        "title": "Tokens do not reach the logs",
+        "passed": true,
+        "detail": "1.2.3.4 - \"GET /events?token=[SECRET]\""
+      },
+      {
+        "id": "DEFAULT-PASSWORD",
+        "title": "Production refuses the demo password",
+        "passed": true,
+        "detail": "refused to start"
+      },
+      {
+        "id": "SMS-BLOCKING",
+        "title": "A hanging SMS provider does not hold up the dispatcher",
+        "passed": true,
+        "detail": "answer said 'queued' before the provider timed out"
+      },
+      {
+        "id": "RBAC-AUDIT",
+        "title": "A dispatcher cannot read the full audit log",
+        "passed": true,
+        "detail": "HTTP 403"
+      },
+      {
+        "id": "LOGIN-LIMIT",
+        "title": "Password guessing is rate limited",
+        "passed": true,
+        "detail": "HTTP 429 after 9 tries"
+      },
+      {
+        "id": "HEADERS",
+        "title": "Security headers are set",
+        "passed": true,
+        "detail": "checked on /health"
+      }
+    ]
+  }
+}

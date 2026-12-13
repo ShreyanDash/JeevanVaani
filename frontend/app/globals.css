@@ -1,0 +1,318 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: 243 246 244;
+    --surface: 255 255 255;
+    --raised: 235 240 237;
+    --border: 217 224 220;
+    --border-strong: 186 196 190;
+    --text: 14 20 17;
+    --muted: 82 94 88;
+    --on-accent: 255 255 255;
+    --red-soft: 255 232 232;
+    --red-ink: 163 20 31;
+    --amber-soft: 255 241 214;
+    --amber-ink: 122 71 0;
+    --green-soft: 222 245 232;
+    --green-ink: 15 94 52;
+    --accent: 12 112 60;
+    --accent-soft: 222 243 231;
+    /* top and bottom of cards, round buttons, the green button, and the page */
+    --card-a: 255 255 255;
+    --card-b: 250 252 251;
+    --knob-a: 255 255 255;
+    --knob-b: 243 246 244;
+    --go-a: 18 128 70;
+    --go-b: 12 112 60;
+    --page-a: 255 255 255;
+    --page-b: 243 246 244;
+    --line: 14 20 17 / 0.12;
+  }
+  html {
+    @apply bg-bg;
+  }
+  /* The page is a little lighter in the top left corner. Fixed, so it stays still while the page scrolls. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(90% 45% at 0 0, rgb(var(--page-a)), transparent), linear-gradient(rgb(var(--page-b)), rgb(var(--bg)));
+  }
+  html,
+  body {
+    @apply text-base text-text;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent) / 0.55);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .card,
+  .dock {
+    border: 1px solid rgb(var(--line));
+    background: linear-gradient(rgb(var(--card-a)), rgb(var(--card-b)));
+  }
+  .card {
+    @apply rounded-card;
+  }
+  /* The floating bar at the bottom, and the strip that hides the page behind it. */
+  .dock {
+    @apply rounded-[36px];
+  }
+  .dock-strip {
+    @apply fixed inset-x-0 bottom-0 z-30 bg-bg px-5 pt-3;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+  }
+  .eyebrow {
+    @apply text-label font-bold uppercase text-accent;
+    letter-spacing: 0.11em;
+  }
+  /* A small square behind an icon, and the chosen part of a switch. */
+  .tile {
+    @apply bg-accent-soft text-accent;
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.2);
+  }
+  .tint-red,
+  .tint-amber,
+  .tint-green,
+  .tint-none {
+    border: 1px solid rgb(var(--line));
+  }
+  .tint-red {
+    @apply bg-red-soft;
+  }
+  .tint-amber {
+    @apply bg-amber-soft;
+  }
+  .tint-green {
+    @apply bg-green-soft;
+  }
+  .tint-none {
+    @apply bg-raised;
+  }
+  .btn {
+    @apply inline-flex min-h-[52px] select-none items-center justify-center gap-2.5 rounded-full border border-border bg-raised px-5 text-center font-bold text-text transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-0 text-on-accent;
+    background: linear-gradient(rgb(var(--go-a)), rgb(var(--go-b)));
+  }
+  .btn-soft {
+    @apply tile border-0;
+  }
+  .btn-danger {
+    @apply bg-red-soft text-red-ink;
+    border-color: rgb(var(--line));
+  }
+  .btn-sm {
+    @apply min-h-[42px] px-4 text-meta;
+  }
+  .btn-icon {
+    @apply h-12 min-h-0 w-12 shrink-0 px-0;
+  }
+  .knob {
+    border: 1px solid rgb(var(--line));
+    background: linear-gradient(rgb(var(--knob-a)), rgb(var(--knob-b)));
+  }
+  .chip {
+    @apply inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-meta font-bold text-muted transition;
+    border: 1px solid rgb(var(--line));
+    background: linear-gradient(rgb(var(--knob-a)), rgb(var(--knob-b)));
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-selected="true"] {
+    @apply tile;
+    background-image: none;
+  }
+  .input {
+    @apply min-h-[52px] w-full rounded-[20px] border border-border bg-raised px-4 text-[16px] text-text placeholder:text-muted focus:border-accent focus:outline-none;
+  }
+  textarea.input {
+    @apply py-3;
+  }
+  .grid-table {
+    @apply w-full border-collapse text-left text-meta;
+  }
+  .grid-table th {
+    @apply whitespace-nowrap border-b border-border px-2 py-2 font-bold text-muted;
+  }
+  .grid-table td {
+    @apply border-b border-border px-2 py-2.5;
+  }
+  .line-in {
+    animation: line-in 180ms ease-out;
+  }
+}
+
+dialog.sheet {
+  @apply m-0 mx-auto mt-auto max-h-[88dvh] w-full max-w-none overflow-y-auto rounded-t-sheet border border-border bg-surface p-0 text-text;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheet-in 200ms ease-out;
+}
+dialog.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+@media (min-width: 640px) {
+  dialog.sheet {
+    @apply my-auto max-w-[460px] rounded-sheet;
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+/* Rings around the microphone: shown only while it is really listening */
+.listening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgb(var(--accent) / 0.35);
+  animation: ring 1.6s ease-out infinite;
+  z-index: -1;
+}
+@keyframes cpr-push {
+  from {
+    transform: scale(0.84);
+  }
+}
+.cpr-push {
+  animation: cpr-push 0.3s ease-out;
+}
+@keyframes ring {
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.leaflet-container {
+  background: rgb(var(--raised));
+  font: inherit;
+}
+.leaflet-container .leaflet-control-attribution,
+.leaflet-bar a,
+.leaflet-bar a.leaflet-disabled {
+  background: rgb(var(--surface));
+  color: rgb(var(--text));
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: rgb(var(--accent));
+}
+.leaflet-touch .leaflet-bar a,
+.leaflet-bar a {
+  border-color: rgb(var(--border));
+}
+.leaflet-tooltip::before {
+  display: none;
+}
+.leaflet-container .leaflet-control-attribution {
+  font-size: 11px;
+}
+.leaflet-touch .leaflet-bar,
+.leaflet-bar {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+}
+.leaflet-tooltip {
+  border: 0;
+  border-radius: 12px;
+  padding: 6px 12px;
+  background: rgb(var(--surface));
+  color: rgb(var(--text));
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Dark mode, on screens only: a printed report stays black on white. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: 11 13 12;
+    --surface: 22 24 23;
+    --raised: 33 37 36;
+    --border: 47 51 49;
+    --border-strong: 78 84 81;
+    --text: 255 255 255;
+    --muted: 180 192 199;
+    --on-accent: 5 20 12;
+    --red-soft: 62 33 33;
+    --red-ink: 255 122 126;
+    --amber-soft: 52 40 20;
+    --amber-ink: 255 200 104;
+    --green-soft: 14 36 24;
+    --green-ink: 96 219 152;
+    --accent: 45 203 119;
+    --accent-soft: 14 36 24;
+    --card-a: 29 31 30;
+    --card-b: 16 18 17;
+    --knob-a: 33 37 36;
+    --knob-b: 27 31 30;
+    --go-a: 51 203 128;
+    --go-b: 39 201 115;
+    --page-a: 20 20 20;
+    --page-b: 3 3 3;
+    --line: 255 255 255 / 0.11;
+  }
+  [data-theme="dark"] .leaflet-tile-pane {
+    filter: invert(1) grayscale(1) brightness(0.8) contrast(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}

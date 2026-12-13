@@ -1,0 +1,35 @@
+# Optional and untested. Runs the Python server with Postgres and Redis. The app does not use it.
+# Put DB_PASSWORD, DEMO_PASSWORD, JWT_SECRET and ENCRYPTION_KEY in a .env file next to this one.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: jeevanvaani
+      POSTGRES_DB: jeevanvaani
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env, letters and digits only}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jeevanvaani"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"] # live call state is never written to disk
+  api:
+    build: ./backend
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DATABASE_URL: postgresql+psycopg://jeevanvaani:${DB_PASSWORD}@db:5432/jeevanvaani
+      REDIS_URL: redis://redis:6379/0
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+  web:
+    build: ./frontend
+    ports: ["3000:3000"]
+volumes:
+  db:

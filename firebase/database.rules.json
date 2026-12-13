@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "teams": {
+      "$code": {
+        ".read": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+        ".write": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+        "made": { ".validate": "newData.isString() && newData.val().length < 40" },
+        "calls": { "$id": { "$field": {
+          ".validate": "newData.isString() ? newData.val().length < 20000 : newData.hasChildren()",
+          "$key": { ".validate": "newData.isString() && newData.val().length < 5000" }
+        } } },
+        "incidents": { "$id": { "$field": {
+          ".validate": "newData.isString() ? newData.val().length < 20000 : newData.hasChildren()",
+          "$key": { ".validate": "newData.isString() && newData.val().length < 5000" }
+        } } },
+        "feedback": { "$id": { "$field": {
+          ".validate": "newData.isString() ? newData.val().length < 20000 : newData.hasChildren()",
+          "$key": { ".validate": "newData.isString() && newData.val().length < 5000" }
+        } } },
+        "models": { "$id": { "$field": { ".validate": "newData.isString()" } } },
+        "alerts": { "$id": { ".validate": "newData.isString() && newData.val().length < 5000" } },
+        "audit": { "$id": { ".validate": "newData.isString() && newData.val().length < 5000" } },
+        "$other": { ".validate": false }
+      }
+    },
+    "weights": {
+      "$code": {
+        "$version": {
+          ".read": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+          ".write": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+          ".validate": "$version.matches(/^v[0-9]+$/) && newData.isString() && newData.val().length < 1000000"
+        }
+      }
+    }
+  }
+}

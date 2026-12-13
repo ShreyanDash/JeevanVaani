@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+android/.gradle
+android/build
+android/app/build
+android/app/src/main/assets
+android/capacitor-cordova-android-plugins
+android/local.properties
