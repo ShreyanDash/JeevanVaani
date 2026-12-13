@@ -1,17 +1,46 @@
 # JeevanVaani
 
-JeevanVaani turns any phone call into a structured emergency ticket in seconds, in the caller's language, so dispatchers and ASHA workers act during the golden hour instead of spending it on clarification.
+**Voice emergency help for rural India.** Say or type what is wrong in Odia, Hindi, English or a mix. JeevanVaani works out how urgent it is, tells you what to do until help arrives, and gives the dispatcher and the ASHA worker a clear ticket.
 
-> Dispatcher copilot, not an AI doctor. The system extracts, prioritises and reads approved first-aid scripts. A human makes every final decision.
+**Try it now: https://jeevanvaani-805e.web.app** (no account and no password: type a name and choose a role)
 
-A prototype. Every call, place, hospital, worker and ambulance in it is fictional, and all training and test data is synthetic. It is not connected to 112, 108 or any government system.
+> This is a hackathon prototype. It does **not** call 112 or send a real ambulance. Every ambulance, worker and hospital in it is made up. In a real emergency, dial 112.
+
+| Get help | On a call | What to do | Dispatcher |
+|---|---|---|---|
+| ![Start screen for the caller](docs/images/get-help.png) | ![A call with a danger question and first-aid steps](docs/images/on-a-call.png) | ![First-aid steps read aloud one by one](docs/images/steps.png) | ![The conversation as the dispatcher sees it](docs/images/dispatcher.png) |
+
+## The problem
+
+In an emergency, the first minutes are often spent working out what happened, how bad it is and where the person is. It is harder still when the caller is scared and mixes languages, and the nearest help is a health worker in another village.
+
+## What the app does
+
+| For | Feature |
+|---|---|
+| Caller | Speak or type in mixed Odia, Hindi and English |
+| Caller | First-aid steps from the first message, read aloud one at a time, so both hands stay free |
+| Caller | Short Yes, No or Not sure questions that find hidden danger |
+| Caller | A steady beat for chest compressions when someone is not breathing |
+| Family | An SMS with the problem and a map link, sent by itself from the Android app after a 10 second countdown |
+| Dispatcher | Every call sorted as RED, AMBER or GREEN, with the rule and the exact words behind it |
+| Dispatcher | Suggested ambulance, ASHA worker and hospital. A person always confirms. |
+| ASHA worker | The phone rings for a new task, even when the app is closed, with one large button for each step |
+| Admin | Corrections by dispatchers retrain the model, and the new version is compared with the old one |
+| Everyone | Works without internet for typed calls, levels and first aid. Phones with the same team code share calls. |
+
+**Built to be careful.** Written rules decide first, and the model may only raise a call from AMBER to RED, never lower one. Nothing is written down until the caller agrees. No audio is kept, and phone numbers and names are removed before saving.
+
+**Built with** Next.js, React, TypeScript, Tailwind CSS, Capacitor (Android), Firebase, and Python with FastAPI and scikit-learn as the tested reference.
+
+**More:** [demo script](docs/DEMO_SCRIPT.md), [model card and test results](docs/MODEL_CARD.md), [security](docs/SECURITY.md)
 
 ## Use it on any device
 
 | Device | How |
 |---|---|
 | iPhone, iPad, laptop, any phone | Open https://jeevanvaani-805e.web.app. Use Add to Home Screen or Install in the browser menu to keep it like an app. |
-| Android 7 or newer | Install `JeevanVaani.apk`. Only this one rings when the app is closed. |
+| Android 7 or newer | Install `JeevanVaani.apk`, made with the steps in [Build the app again](#build-the-app-again). Only this one rings when the app is closed. |
 
 Both are the same app, need no laptop, account or password, and share calls with each other. After the first visit the website also opens without internet.
 
@@ -36,7 +65,7 @@ Press the menu button at the top to switch role, or hold the Profile button.
 
 **Hands-free advice:** the steps are read aloud one at a time, with Repeat and Next. If the microphone is on, the app waits until the caller has been silent for 5 seconds, rests the microphone while it reads, and then listens again. A danger question goes first. If nobody answers it for 12 seconds, the steps are read anyway.
 
-**SMS to close family:** up to 5 people can be added on the start screen, on the call screen or in Profile. When a call becomes AMBER or RED, the Android app counts down 10 seconds and then sends them an SMS with the caller's name, the problem, the caller's words and a map link. It sends once more if an AMBER call becomes RED. For GREEN calls the caller can send it with a button. The place is where the phone is at that moment. It does not follow the phone, but **Send my new place** sends it again. Normal SMS prices apply. Websites are not allowed to send SMS, so there a button opens the finished message and the person presses send.
+**SMS to close family:** up to 5 people can be added on the start screen, on the call screen or in Profile. When a call becomes AMBER or RED, the Android app counts down 10 seconds and then sends them an SMS with the caller's name, the problem, the caller's words and a map link. It sends once more if an AMBER call becomes RED. For GREEN calls the caller can send it with a button. The place is where the phone is at that moment. It does not follow the phone, but **Send new place** sends it again. Normal SMS prices apply. Websites are not allowed to send SMS, so there a button opens the finished message and the person presses send.
 
 **Share my location** on the caller's screen sends the exact spot to the team. **Your call** shows the caller what is happening, and about when the ambulance arrives. The helpers are made up, so from a place more than 100 km from the demo villages the time is counted from the village that was named.
 
@@ -110,7 +139,7 @@ To use your own project, change `SERVER` and `SITE` in `frontend/lib/team.ts` an
 | No audio kept | `test_assignment_field_update_and_closure` |
 | Redaction in storage, logs and reports | `test_redaction`, `test_redaction_in_logs`, `test_access_log_lines_are_clean_and_readable` |
 | Works with SMS failing | `test_assignment_field_update_and_closure`, and the SMS probe in the scan |
-| No emoji, gradients or sales words | `npm run check:design`, part of every build |
+| No emoji, stray gradients or sales words | `npm run check:design`, part of every build |
 | Keyboard-only console | Done by hand in the browser |
 | Android project builds | `gradlew assembleDebug` succeeds |
 | The app answers like the tested server | `npm test` in `frontend/`: 262 calls, 34 redactions, one retraining |
@@ -133,7 +162,6 @@ Consent first, no audio kept, details removed before saving, and an activity log
 
 - Results come from synthetic data. Nothing has been tested on real calls.
 - Rules and first-aid scripts need clinical review, and the Odia and Hindi text needs a fluent reader.
-- Bleeding during pregnancy, and heavy bleeding from an injury alone, only reach AMBER. A clinician should decide on rules for them.
 - Speech recognition depends on the browser or phone. Odia support varies, and many devices have no Odia voice for reading aloud. Typing always works.
 - The app does not contact an ambulance. Its "Call 112" button opens the phone dialler.
 - There is no live telephony. Calls come from the browser or app.
