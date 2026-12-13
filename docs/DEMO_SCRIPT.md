@@ -5,7 +5,7 @@
 | Time | Do | Say |
 |---|---|---|
 | 0:00 | Start screen | "On an emergency call, the first minutes go on working out what happened and where. JeevanVaani turns the call into a ticket while the caller is still talking." |
-| 0:25 | Caller: press Get help and agree, then speak. Or play "Bleeding after a birth" | "The caller mixes Odia, Hindi and English. Nothing is written down until they agree." |
+| 0:25 | Caller: press Tap and speak and agree, then speak. Or play "Bleeding after a birth" | "The caller mixes Odia, Hindi and English. Nothing is written down until they agree." |
 | 0:40 | Caller: press Share my location | "The dispatcher gets the exact spot, not just a village name." |
 | 0:45 | The dispatcher's phone rings, even when locked. Open the RED call | "RED after under five seconds of speech. Here is the rule and the exact words that triggered it. The phone number was removed before it was saved." |
 | 1:15 | Press Send help, then Confirm and send | "The system suggests, the dispatcher confirms. The ASHA worker's phone rings, and the caller sees that help is coming and about when." |

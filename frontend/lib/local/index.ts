@@ -252,6 +252,7 @@ function callState(db: Data, call: Call, user: User): CallState {
       status: inc?.status || "open",
       names: [AMBULANCES.find((x) => x.id === inc?.ambulance_id)?.name, ASHAS.find((x) => x.id === inc?.asha_id)?.name].filter((n) => n !== undefined),
       eta_at: inc?.eta_at || null,
+      sent_at: inc?.timeline.filter((e) => e.kind === "assign").at(-1)?.ts || null,
       shared_place: !!call.spot,
     },
   };

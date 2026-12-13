@@ -33,8 +33,8 @@ for (const dir of DIRS) {
   for (const path of files(join(ROOT, dir))) {
     readFileSync(path, "utf8").split(/\r?\n/).forEach((line, i) => {
       const at = `${relative(ROOT, path)}:${i + 1}`;
-      // The theme has soft fades on cards and the green button. They live in one file only.
-      for (const [name, re] of RULES) if (re.test(line) && !(name === "gradient" && path.endsWith("globals.css"))) problems.push(`${at}  ${name}: ${line.trim().slice(0, 90)}`);
+      // Only the sky and the lamp light fade. They are drawn in two files.
+      for (const [name, re] of RULES) if (re.test(line) && !(name === "gradient" && /(globals\.css|Landscape\.tsx)$/.test(path))) problems.push(`${at}  ${name}: ${line.trim().slice(0, 90)}`);
     });
   }
 }

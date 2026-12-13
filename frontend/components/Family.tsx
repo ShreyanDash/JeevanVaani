@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, MessageSquareText, Plus, UsersRound, X } from "lucide-react";
 import { isNative } from "@/lib/api";
-import { MOST, allowFamily, family, helpText, person, placeText, saveFamily, sendSms, smsLink, spotNow, testText, type Person, type Spot } from "@/lib/family";
+import { MOST, allowFamily, family, helpText, person, placeText, saveFamily, saveTold, sendSms, smsLink, spotNow, testText, type Person, type Spot } from "@/lib/family";
 import { useAction } from "@/lib/hooks";
 import type { CallState, Lang } from "@/lib/types";
 import { ErrorLine, ICON, Sheet } from "./ui";
@@ -177,10 +177,13 @@ export function FamilyAlert({ state, name, lang }: { state: CallState; name: str
     if (due && state.call.status === "active") setLeft((s) => s ?? WAIT_S);
   }, [due, level]);
 
-  const tell = async (text: string, done: string) => {
+  const tell = async (text: string, done: string, place: boolean) => {
     setNote(null);
     const sent = await sendSms(people, text);
-    if (sent.length) setNote(`${done} ${names(sent)}.`);
+    if (sent.length) {
+      setNote(`${done} ${names(sent)}.`);
+      saveTold({ call: state.call.id, names: sent.map((p) => p.name), place });
+    }
     if (sent.length < people.length) throw new Error(`SMS not sent to ${missed(people, sent)}.`);
   };
   const send = () => {
@@ -188,14 +191,14 @@ export function FamilyAlert({ state, name, lang }: { state: CallState; name: str
     setTold(level === "RED" ? "RED" : "AMBER");
     void action.run(async () => {
       const here = await Promise.race([look(), new Promise<null>((r) => setTimeout(r, 8000, null))]);
-      await tell(helpText(state, name, lang, here), here ? "SMS and place sent to" : "Place not found. SMS sent to");
+      await tell(helpText(state, name, lang, here), here ? "SMS and place sent to" : "Place not found. SMS sent to", !!here);
     });
   };
   const sendPlace = () =>
     void action.run(async () => {
       const here = await look(true);
       if (!here) throw new Error("Your place was not found. Turn on location.");
-      await tell(placeText(name, lang, here), "New place sent to");
+      await tell(placeText(name, lang, here), "New place sent to", true);
     });
   const latest = useRef(send);
   latest.current = send;
@@ -210,7 +213,7 @@ export function FamilyAlert({ state, name, lang }: { state: CallState; name: str
   const href = smsLink(people, helpText(state, name, lang, spot));
   const small = "btn btn-sm shrink-0 px-4";
   return (
-    <section className="card mt-3 flex items-center gap-2 py-2.5 pl-[18px] pr-2.5" aria-label="Family">
+    <section className="card flex items-center gap-2 py-2.5 pl-[18px] pr-2.5" aria-label="Family">
       <p className={`min-w-0 flex-1 text-meta font-bold leading-snug ${action.error ? "text-red-ink" : note ? "text-green-ink" : ""}`} role={left === null ? "status" : undefined}>
         {!native
           ? spot

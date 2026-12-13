@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FamilyInput, NO_FAMILY, finished } from "@/components/Family";
+import { Horizon } from "@/components/Landscape";
 import { RoleList } from "@/components/Switcher";
 import { NO_TEAM, TeamInput, enterTeam } from "@/components/Team";
 import { ErrorLine } from "@/components/ui";
@@ -46,16 +47,15 @@ export default function Start() {
   };
 
   return (
-    <form onSubmit={start} data-role={role || "caller"} className="pt-safe mx-auto min-h-dvh max-w-[480px] px-5">
-      <div className="pt-safe fixed inset-x-0 top-0 z-10 bg-bg" aria-hidden />
-      <div className="pb-8 pt-10">
+    <form onSubmit={start} data-role={role || "caller"} className="pt-safe relative isolate mx-auto min-h-dvh max-w-[520px] px-5">
+      <Horizon />
+      <div className="pb-8 pt-6">
         {/* Always on black, as it was drawn, also in the light theme. */}
-        <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-[#050505]">
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#050505]">
           <img src="/logo.png" alt="" width={44} height={44} />
         </span>
-        <p className="eyebrow mt-6">Voice emergency help</p>
-        <h1 className="mt-1 text-display">JeevanVaani</h1>
-        <p className="mt-1 text-muted">Type your name and choose a role to start.</p>
+        <h1 className="mt-4 text-display">JeevanVaani</h1>
+        <p className="mt-1 text-lg">Say what is wrong. Know what to do.</p>
       </div>
       <label className="mb-2 block text-lg font-extrabold" htmlFor="name">
         Your name

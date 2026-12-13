@@ -12,7 +12,7 @@ import { ThemePicker } from "@/components/ThemePicker";
 import { Avatar, Card, ErrorLine, ICON, Sheet } from "@/components/ui";
 import { KEY as USER, saveUser, titleOf } from "@/lib/accounts";
 import { stopDuty } from "@/lib/duty";
-import { FAMILY_KEY } from "@/lib/family";
+import { FAMILY_KEY, TOLD_KEY } from "@/lib/family";
 import { SAFETY } from "@/lib/format";
 import { useAction, useSession } from "@/lib/hooks";
 import { useLang } from "@/lib/prefs";
@@ -61,6 +61,7 @@ export default function Profile() {
       await stopDuty();
       window.localStorage.removeItem(USER);
       window.localStorage.removeItem(FAMILY_KEY);
+      window.localStorage.removeItem(TOLD_KEY);
       window.location.replace("/");
     });
 

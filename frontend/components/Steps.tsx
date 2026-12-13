@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Repeat2, SkipForward, Square, Volume2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Square, Volume2 } from "lucide-react";
 import { steps } from "@/lib/steps";
 import { isRecorded, speak, stopSpeaking } from "@/lib/speech";
 import type { Lang } from "@/lib/types";
@@ -13,8 +13,10 @@ const REST_MS = 2500; // time to do a step before the next one is read
  * The microphone would hear the voice, so it rests while the steps are read and is switched on again afterwards.
  * silent: the caller has stopped talking. hold: something else goes first, such as a danger question.
  */
-export function Steps({ text, lang, mic, silent, hold, onMic }: {
+export function Steps({ title, text, english, lang, mic, silent, hold, onMic }: {
+  title: string;
   text: string;
+  english: string;
   lang: Lang;
   mic: boolean;
   silent: boolean;
@@ -91,32 +93,40 @@ export function Steps({ text, lang, mic, silent, hold, onMic }: {
   }, [text, hold, mic, silent]);
 
   const last = list.length - 1;
+  const same = steps(english);
   return (
-    <div>
-      <ol className="flex flex-col gap-1">
-        {list.map((s, i) => (
-          <li key={i} aria-current={i === at ? "step" : undefined} className={`flex gap-3 rounded-[20px] px-3 py-2 text-lg ${i === at ? "tile font-bold !text-text" : "text-muted"}`}>
-            <span className={`w-4 shrink-0 font-extrabold ${i === at ? "text-accent" : ""}`}>{i + 1}</span>
-            <span>{s}</span>
-          </li>
+    <section aria-label="Do this now">
+      <div className="flex items-center gap-1.5" aria-hidden>
+        {list.map((_, i) => (
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= at ? "bg-white" : "bg-white/25"}`} />
         ))}
-      </ol>
-      <button type="button" className="btn btn-soft mt-3 w-full" onClick={() => (reading ? stop() : void play(at === last ? 0 : at))}>
-        {reading ? <Square {...ICON} /> : <Volume2 {...ICON} />} {reading ? "Stop reading" : "Read the steps to me"}
-      </button>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <button type="button" className="btn" onClick={() => void play(at)}>
-          <Repeat2 {...ICON} /> Repeat
+      </div>
+      <div className="mt-2 flex items-baseline justify-between gap-4">
+        <h2 className="font-medium">{title}</h2>
+        <p className="shrink-0">
+          Step {at + 1} of {list.length}
+        </p>
+      </div>
+      <p key={`${text}${at}`} className="line-in mt-1 text-[26px] font-bold leading-[1.25] tracking-tight" aria-live="polite">
+        {list[at]}
+      </p>
+      {lang !== "en" && same.length === list.length && <p className="mt-2 text-lg leading-snug opacity-90">{same[at]}</p>}
+      <div className="mt-5 grid grid-cols-[52px_1fr_1fr] gap-2.5">
+        <button type="button" className="btn on-land px-0" aria-label="Step before" disabled={at === 0} onClick={() => void play(at - 1)}>
+          <ChevronLeft {...ICON} size={24} />
         </button>
-        <button type="button" className="btn" disabled={at === last} onClick={() => void play(at + 1)}>
-          <SkipForward {...ICON} /> Next
+        <button type="button" className="btn on-land" onClick={() => (reading ? stop() : void play(at))}>
+          {reading ? <Square {...ICON} size={17} /> : <Volume2 {...ICON} />} {reading ? "Stop" : "Repeat"}
+        </button>
+        <button type="button" className="btn bg-white text-text" onClick={() => void play(at === last ? 0 : at + 1)}>
+          {at === last ? "From step 1" : "Next"} {at !== last && <ChevronRight {...ICON} />}
         </button>
       </div>
       {message && (
-        <p className="mt-2 text-meta text-muted" role="status">
+        <p className="mt-3" role="status">
           {message}
         </p>
       )}
-    </div>
+    </section>
   );
 }

@@ -184,6 +184,7 @@ export interface Help {
   status: string;
   names: string[];
   eta_at: string | null;
+  sent_at: string | null; // when a dispatcher sent it
   shared_place: boolean;
 }
 export interface CallState {

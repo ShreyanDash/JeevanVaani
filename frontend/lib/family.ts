@@ -30,6 +30,21 @@ export function saveFamily(list: Person[]): void {
   window.localStorage.setItem(FAMILY_KEY, JSON.stringify(list.slice(0, MOST)));
 }
 
+/** Whose SMS went out for the last call. Kept on this device, like the numbers. */
+export interface Told {
+  call: string;
+  names: string[];
+  place: boolean;
+}
+export const TOLD_KEY = "jv.told";
+export function saveTold(t: Told): void {
+  window.localStorage.setItem(TOLD_KEY, JSON.stringify(t));
+}
+export function toldAbout(call: string): Told | null {
+  const t = JSON.parse(window.localStorage.getItem(TOLD_KEY) || "null") as Told | null;
+  return t?.call === call ? t : null;
+}
+
 /** A checked person, or an error the person can act on. */
 export function person(name: string, phone: string, others: Person[]): Person {
   const clean = phone.replace(/[\s().-]/g, "");

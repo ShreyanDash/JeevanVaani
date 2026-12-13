@@ -6,13 +6,15 @@
 
 **Try it now: https://jeevanvaani-805e.web.app** (no account and no password: type a name and choose a role)
 
-**Android app: [download JeevanVaani.apk](https://github.com/ShreyanDash/JeevanVaani/raw/main/JeevanVaani.apk)** (7 MB, Android 7 or newer). Only the Android app sends the family SMS by itself and rings while closed.
+**Android app: [download JeevanVaani.apk](https://github.com/ShreyanDash/JeevanVaani/raw/main/JeevanVaani.apk)** (8 MB, Android 7 or newer). Only the Android app sends the family SMS by itself and rings while closed.
 
 > This is a hackathon prototype. It does **not** call 112 or send a real ambulance. Every ambulance, worker and hospital in it is made up. In a real emergency, dial 112.
 
-| Get help | On a call | What to do | Dispatcher |
-|---|---|---|---|
-| ![Start screen for the caller](docs/images/get-help.png) | ![A call with a danger question and first-aid steps](docs/images/on-a-call.png) | ![First-aid steps read aloud one by one](docs/images/steps.png) | ![The conversation as the dispatcher sees it](docs/images/dispatcher.png) |
+| Get help | On a call | What to do | Help is coming | Dispatcher |
+|---|---|---|---|---|
+| ![Start screen for the caller, with a large microphone button over morning hills](docs/images/get-help.png) | ![An urgent call under a red sky, with a danger question and the first step of advice](docs/images/on-a-call.png) | ![A sun that beats and counts chest pushes, above the first-aid steps](docs/images/steps.png) | ![Minutes until help arrives, shown as a light on a road at night](docs/images/help-coming.png) | ![The call as the dispatcher sees it](docs/images/dispatcher.png) |
+
+The sky shows how serious the call is, and the hills move when words are heard. The light on the road follows the estimated time. It does not track a real vehicle.
 
 ## The problem
 
