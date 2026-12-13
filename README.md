@@ -4,6 +4,8 @@
 
 **Try it now: https://jeevanvaani-805e.web.app** (no account and no password: type a name and choose a role)
 
+**Android app: [download JeevanVaani.apk](https://github.com/ShreyanDash/JeevanVaani/raw/main/JeevanVaani.apk)** (7 MB, Android 7 or newer). Only the Android app sends the family SMS by itself and rings while closed.
+
 > This is a hackathon prototype. It does **not** call 112 or send a real ambulance. Every ambulance, worker and hospital in it is made up. In a real emergency, dial 112.
 
 | Get help | On a call | What to do | Dispatcher |
@@ -40,13 +42,13 @@ In an emergency, the first minutes are often spent working out what happened, ho
 | Device | How |
 |---|---|
 | iPhone, iPad, laptop, any phone | Open https://jeevanvaani-805e.web.app. Use Add to Home Screen or Install in the browser menu to keep it like an app. |
-| Android 7 or newer | Install `JeevanVaani.apk`, made with the steps in [Build the app again](#build-the-app-again). Only this one rings when the app is closed. |
+| Android 7 or newer | Install [JeevanVaani.apk](https://github.com/ShreyanDash/JeevanVaani/raw/main/JeevanVaani.apk). Only this one rings when the app is closed. |
 
 Both are the same app, need no laptop, account or password, and share calls with each other. After the first visit the website also opens without internet.
 
 To install the Android app:
 
-1. Send `JeevanVaani.apk` to the phone and open it. Android asks once to allow installing from that app.
+1. Download `JeevanVaani.apk` on the phone and open it. Android asks once to allow installing from that app, and may warn that it is not from the Play Store.
 2. Type a name, choose a role, press Start. The team code is optional.
 
 Press the menu button at the top to switch role, or hold the Profile button.

@@ -43,3 +43,4 @@ backend/artifacts/adaption/
 # The recorded advice is part of the app
 !frontend/public/voice/**
 *.log
+!/JeevanVaani.apk
