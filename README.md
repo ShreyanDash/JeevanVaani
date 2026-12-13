@@ -16,6 +16,16 @@
 
 The sky shows how serious the call is, and the hills move when words are heard. The light on the road follows the estimated time. It does not track a real vehicle.
 
+### Tested on a real phone
+
+The caller writes or says "My friend is having severe bleeding what shall i do". The app marks it RED, gives the first-aid steps in Odia and English, and sends a message to close family.
+
+| The call | What the family receives |
+|---|---|
+| <img src="docs/images/real-call.png" alt="An urgent bleeding call with step 5 of 6 in Odia and English, and a note that the SMS was sent" width="270"> | <img src="docs/images/family-sms.png" alt="The message in Odia with the problem, the caller's words, a map link and a request to call now" width="300"> |
+
+The message says in Odia: very urgent, who needs help, the problem, the caller's own words, the place, "please call now", and that the app has not called 112. This was a test, not a real emergency. Family names and the exact place are covered for privacy.
+
 ## The problem
 
 In an emergency, the first minutes are often spent working out what happened, how bad it is and where the person is. It is harder still when the caller is scared and mixes languages, and the nearest help is a health worker in another village.
